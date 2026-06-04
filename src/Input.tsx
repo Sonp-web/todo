@@ -16,7 +16,7 @@ const Input = ({ setTasks, sortingTasks }: PropsType) => {
       setTasks((oldTasks: TaskType[]) => [
         ...oldTasks,
         {
-          id: +crypto.randomUUID(),
+          id: Date.now(),
           text: text,
           isDone: false,
           date: Date.now(),
