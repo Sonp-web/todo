@@ -14,13 +14,13 @@ export type TaskType = {
   date: number;
 };
 
-function App() {
+const App: React.FC = () => {
   const [tasks, setTasks] = useState<TaskType[]>([]);
-  const [newUp, setNewUp] = useState(false);
+  const [newUp, setNewUp] = useState<boolean>(false);
 
   useEffect(() => {
     const savedTasks = localStorage.getItem("tasks");
-    const parsedTasks = savedTasks ? JSON.parse(savedTasks) : [];
+    const parsedTasks: TaskType[] = savedTasks ? JSON.parse(savedTasks) : [];
     setTasks(parsedTasks);
   }, []);
 
@@ -49,8 +49,6 @@ function App() {
     );
   };
   const doneTask = (id: number) => {
-    console.log(tasks);
-
     setTasks((oldTasks) =>
       oldTasks.map((item) =>
         item.id == id ? { ...item, isDone: !item.isDone } : item,
@@ -75,8 +73,6 @@ function App() {
       <InfoDo tasks={tasks} clearDone={clearDone} setNewUp={setNewUp} />
     </>
   );
-}
+};
 
 export default App;
-
-crypto.randomUUID();

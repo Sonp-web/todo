@@ -1,7 +1,12 @@
 import Task from "./Task";
 import type { PropsType } from "./AppRoutes";
 
-const TaskList = ({ tasks, deleteTask, editTask, doneTask }: PropsType) => {
+const TaskList: React.FC<PropsType> = ({
+  tasks,
+  deleteTask,
+  editTask,
+  doneTask,
+}) => {
   return (
     <>
       {tasks.map((item) => (

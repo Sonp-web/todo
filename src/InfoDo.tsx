@@ -6,7 +6,7 @@ type PropsType = {
   setNewUp: (isIt: boolean) => void;
 };
 
-const InfoDo = ({ tasks, clearDone, setNewUp }: PropsType) => {
+const InfoDo: React.FC<PropsType> = ({ tasks, clearDone, setNewUp }) => {
   return (
     <div className="notDone">
       <p>Осталось дел {tasks.filter((item) => !item.isDone).length}</p>

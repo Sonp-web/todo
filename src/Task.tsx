@@ -7,10 +7,15 @@ type TaskPropsType = Omit<PropsType, "tasks"> & {
   task: TaskType;
 };
 
-const Task = ({ task, deleteTask, editTask, doneTask }: TaskPropsType) => {
-  const [isEdit, setIsEdit] = useState(false);
+const Task: React.FC<TaskPropsType> = ({
+  task,
+  deleteTask,
+  editTask,
+  doneTask,
+}) => {
+  const [isEdit, setIsEdit] = useState<boolean>(false);
   const focusInput = useRef<HTMLInputElement>(null);
-  const [editText, setEditText] = useState(task.text);
+  const [editText, setEditText] = useState<string>(task.text);
   const save = () => {
     if (editText.length != 0) {
       editTask(task.id, editText);

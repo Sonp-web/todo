@@ -5,9 +5,9 @@ type PropsType = {
   setTasks: (value: TaskType[] | ((prev: TaskType[]) => TaskType[])) => void;
   sortingTasks: () => void;
 };
-const Input = ({ setTasks, sortingTasks }: PropsType) => {
-  const [text, setText] = useState("");
-  const [isNull, setIsNull] = useState(false);
+const Input: React.FC<PropsType> = ({ setTasks, sortingTasks }) => {
+  const [text, setText] = useState<string>("");
+  const [isNull, setIsNull] = useState<boolean>(false);
   const mainInput = useRef<HTMLInputElement>(null);
   const add = () => {
     if (text.trim().length == 0) {
