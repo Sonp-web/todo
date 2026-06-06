@@ -7,7 +7,12 @@ export type PropsType = {
   editTask: (id: number, text: string) => void;
   doneTask: (id: number) => void;
 };
-const AppRoutes = ({ tasks, deleteTask, editTask, doneTask }: PropsType) => {
+const AppRoutes: React.FC<PropsType> = ({
+  tasks,
+  deleteTask,
+  editTask,
+  doneTask,
+}) => {
   return (
     <Routes>
       <Route
