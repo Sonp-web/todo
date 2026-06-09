@@ -1,7 +1,14 @@
-const initialState = {
+import { ActionsInputType } from "../actions/inputTask";
+import { InputType } from "./inputReducer";
+
+const initialState: InputType = {
   input: "",
 };
-const inputTaskReducer = (state = initialState, action) => {
+
+const inputTaskReducer = (
+  state: InputType = initialState,
+  action: ActionsInputType,
+): InputType => {
   switch (action.type) {
     case "CHANGE_TASK":
       return { ...state, input: action.payload };

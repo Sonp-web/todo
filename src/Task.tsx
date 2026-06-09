@@ -1,14 +1,17 @@
-import { useState, useEffect, useRef } from "react";
-import { useSelector } from "react-redux";
+import { useState, useEffect, useRef, KeyboardEventHandler } from "react";
+import { useAppSelector } from "./hooks/hooks";
 import { input, edit } from "./redux/actions/inputTask";
 import { saving, click, deleting } from "./redux/actions/text";
 import withLogger from "./withLogger";
+import type { HOCPropsType } from "./withLogger";
+import type { Task } from "./redux/reducers/textReducer";
+type PropsType = HOCPropsType & { task: Task };
 
-const Task = ({ task, dispatch }) => {
-  const inputTask = useSelector((state) => state.inputTask.input);
+const Task: React.FC<PropsType> = ({ task, dispatch }) => {
+  const inputTask = useAppSelector((state) => state.inputTask.input);
 
-  const [isEdit, setIsEdit] = useState(false);
-  const focusInput = useRef(null);
+  const [isEdit, setIsEdit] = useState<boolean>(false);
+  const focusInput = useRef<HTMLInputElement>(null);
   const save = () => {
     if (inputTask.length != 0) {
       setIsEdit(false);
@@ -18,7 +21,7 @@ const Task = ({ task, dispatch }) => {
   const back = () => {
     setIsEdit(false);
   };
-  const handleKeyDown = (e) => {
+  const handleKeyDown: KeyboardEventHandler<HTMLInputElement> = (e) => {
     switch (e.key) {
       case "Enter":
         save();
@@ -30,7 +33,7 @@ const Task = ({ task, dispatch }) => {
   };
   useEffect(() => {
     if (focusInput.current) {
-      focusInput.current.focus();
+      focusInput.current?.focus();
     }
   }, [isEdit]);
   return (
@@ -38,7 +41,6 @@ const Task = ({ task, dispatch }) => {
       <input
         type="checkbox"
         checked={task.isDone}
-        value={task.isDone}
         onChange={() => dispatch(click(task.id))}
       />
       {isEdit ? (

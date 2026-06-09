@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-const Filter = () => {
+const Filter: React.FC = () => {
   return (
     <div className="buttons">
       <NavLink to="/">Все</NavLink>

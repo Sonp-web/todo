@@ -1,13 +1,28 @@
-const initialState = {
+import { ActionsTextType } from "../actions/text";
+
+const initialState: TasksType = {
   tasks: [],
   newUp: false,
 };
-const sorting = (array, state) => {
+export type Task = {
+  id: string;
+  text: string;
+  isDone: boolean;
+  date: number;
+};
+export type TasksType = {
+  tasks: Task[];
+  newUp: boolean;
+};
+const sorting = (array: Task[], state: TasksType) => {
   return array.sort((a, b) =>
     state.newUp ? b.date - a.date : a.date - b.date,
   );
 };
-const textReducer = (state = initialState, action) => {
+const textReducer = (
+  state: TasksType = initialState,
+  action: ActionsTextType,
+): TasksType => {
   switch (action.type) {
     case "ADD":
       return {

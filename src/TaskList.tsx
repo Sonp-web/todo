@@ -1,13 +1,15 @@
 import TaskWithLog from "./Task";
-import { useSelector } from "react-redux";
-const TaskList = ({ filter }) => {
-  const { tasks } = useSelector((state) => state.text);
+import type { PropsType } from "./AppRoutes";
+import { useAppSelector } from "./hooks/hooks";
+const TaskList: React.FC<PropsType> = ({ filter }) => {
+  const tasks = useAppSelector((state) => state.text.tasks);
+
   const filteredTasks = tasks.filter((item) => {
     switch (filter) {
       case "active":
-        return item.isDone == false;
+        return item.isDone === false;
       case "done":
-        return item.isDone == true;
+        return item.isDone === true;
       default:
         return item;
     }

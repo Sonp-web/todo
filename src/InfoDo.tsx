@@ -1,8 +1,9 @@
-import { useSelector } from "react-redux";
 import { clearDone, newUp, newDown } from "./redux/actions/text";
-import withLogger from "./withLogger";
-const InfoDo = ({ dispatch }) => {
-  const tasks = useSelector((state) => state.text.tasks);
+import withLogger, { HOCPropsType } from "./withLogger";
+import { useAppSelector } from "./hooks/hooks";
+
+const InfoDo: React.FC<HOCPropsType> = ({ dispatch }) => {
+  const tasks = useAppSelector((state) => state.text.tasks);
   return (
     <div className="notDone">
       <p>Осталось дел {tasks.filter((item) => !item.isDone).length}</p>

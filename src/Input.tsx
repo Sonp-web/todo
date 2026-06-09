@@ -1,15 +1,16 @@
 import { useState, useRef, useEffect } from "react";
-
-import { useSelector } from "react-redux";
+import { useAppSelector } from "./hooks/hooks";
 import { adding } from "./redux/actions/text";
 import { input, clear } from "./redux/actions/input";
 import withLogger from "./withLogger";
+import { HOCPropsType } from "./withLogger";
+import { KeyboardEventHandler } from "react";
 
-const Input = ({ dispatch }) => {
-  const inputRedux = useSelector((state) => state.input.input);
+const Input: React.FC<HOCPropsType> = ({ dispatch }) => {
+  const inputRedux = useAppSelector((state) => state.input.input);
 
-  const [isNull, setIsNull] = useState(false);
-  const mainInput = useRef(null);
+  const [isNull, setIsNull] = useState<boolean>(false);
+  const mainInput = useRef<HTMLInputElement | null>(null);
   const add = () => {
     if (inputRedux.trim().length == 0) {
       setIsNull(true);
@@ -19,7 +20,7 @@ const Input = ({ dispatch }) => {
       setIsNull(false);
     }
   };
-  const handleClick = (e) => {
+  const handleClick: KeyboardEventHandler<HTMLInputElement> = (e) => {
     switch (e.key) {
       case "Enter":
         if (inputRedux.trim().length == 0) {
@@ -31,7 +32,7 @@ const Input = ({ dispatch }) => {
         }
         break;
       case "Escape":
-        mainInput.current.blur();
+        mainInput.current?.blur();
         break;
     }
   };

@@ -4,9 +4,8 @@ import InputWithLog from "./Input";
 import Filter from "./Filter";
 import InfoDoWithLog from "./InfoDo";
 import AppRoutes from "./AppRoutes";
-import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
 
-function App() {
+const App: React.FC = () => {
   return (
     <>
       <>
@@ -18,6 +17,6 @@ function App() {
       </>
     </>
   );
-}
+};
 
 export default App;

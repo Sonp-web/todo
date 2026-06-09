@@ -1,7 +1,15 @@
-const initialState = {
+import { ActionsType } from "../actions/input";
+
+export type InputType = {
+  input: string;
+};
+const initialState: InputType = {
   input: "",
 };
-const inputReducer = (state = initialState, action) => {
+const inputReducer = (
+  state: InputType = initialState,
+  action: ActionsType,
+): InputType => {
   switch (action.type) {
     case "CHANGE":
       return { ...state, input: action.payload };
