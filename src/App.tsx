@@ -5,26 +5,28 @@ import Filter from "./Filter";
 import InfoDo from "./InfoDo";
 import AppRoutes from "./AppRoutes";
 import { setTokenF } from "./redux/slices/authSlice";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "./hooks/hooks";
 import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
 import Registration from "./Registration";
 import Login from "./Login";
-import { getTasks } from "./redux/slices/tasksSlice";
+import { getTasks } from "./api/tasks";
 
 function App() {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
-    if (localStorage.getItem("token")) {
-      dispatch(setTokenF(localStorage.getItem("token")));
+    const token = localStorage.getItem("token");
+    if (token) {
+      dispatch(setTokenF(token));
     }
+
     dispatch(getTasks());
-  }, []);
-  const tokenF = useSelector((state) => state.auth.token);
+  }, [dispatch]);
+  const tokenF = useAppSelector((state) => state.auth.token);
 
   useEffect(() => {
-    // loadTasks();
+    //loadTasks();
   }, [tokenF]);
 
   return (
@@ -39,7 +41,7 @@ function App() {
         </>
       ) : (
         <>
-          <Registration></Registration>
+          <Registration />
           <Login></Login>
         </>
       )}

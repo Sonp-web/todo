@@ -1,6 +1,6 @@
 import TaskList from "./TaskList";
 import { Routes, Route } from "react-router-dom";
-const AppRoutes = () => {
+const AppRoutes: React.FC = () => {
   return (
     <Routes>
       <Route path="/" element={<TaskList filter="all" />} />

@@ -1,17 +1,17 @@
-import { useForm } from "react-hook-form";
-import { useDispatch, useSelector } from "react-redux";
-import { fetchLogin } from "./redux/slices/authSlice";
-const Login = () => {
-  const dispatch = useDispatch();
-  const loadingLogin = useSelector((state) => state.auth.loadingLogin);
+import { SubmitHandler, useForm } from "react-hook-form";
+import { useAppDispatch, useAppSelector } from "./hooks/hooks";
+import { fetchLogin, LoginType } from "./api/login";
+const Login: React.FC = () => {
+  const dispatch = useAppDispatch();
+  const loadingLogin = useAppSelector((state) => state.auth.loadingLogin);
 
   const {
     register,
     handleSubmit,
 
     formState: { errors },
-  } = useForm();
-  const handleOnSubmit = (data) => {
+  } = useForm<LoginType>();
+  const handleOnSubmit: SubmitHandler<LoginType> = (data) => {
     dispatch(fetchLogin(data));
 
     // onSubmitLogin(data, setError);
@@ -28,7 +28,6 @@ const Login = () => {
         <div>
           <label htmlFor="email">email</label>
           <input
-            name="email"
             {...register("email", {
               required: "Обязательное поле для ввода",
               pattern: {
@@ -42,7 +41,6 @@ const Login = () => {
         <div>
           <label htmlFor="password">password</label>
           <input
-            name="password"
             {...register("password", {
               required: "Обязательное поле для ввода",
               minLength: {

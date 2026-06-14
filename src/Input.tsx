@@ -1,13 +1,14 @@
 import { useState, useRef, useEffect } from "react";
-import { postTask } from "./redux/slices/tasksSlice";
-import { useDispatch, useSelector } from "react-redux";
-const Input = () => {
-  const [text, setText] = useState("");
-  const [isNull, setIsNull] = useState(false);
-  const mainInput = useRef(null);
+import { postTask } from "./api/tasks";
+import { useAppDispatch, useAppSelector } from "./hooks/hooks";
+import { KeyboardEventHandler } from "react";
+const Input: React.FC = () => {
+  const [text, setText] = useState<string>("");
+  const [isNull, setIsNull] = useState<boolean>(false);
+  const mainInput = useRef<HTMLInputElement | null>(null);
 
-  const dispatch = useDispatch();
-  const loadingPost = useSelector((state) => state.tasks.loadingPost);
+  const dispatch = useAppDispatch();
+  const loadingPost = useAppSelector((state) => state.tasks.loadingPost);
 
   const add = async () => {
     if (text.trim().length == 0) {
@@ -17,13 +18,13 @@ const Input = () => {
       setText("");
     }
   };
-  const handleClick = (e) => {
+  const handleClick: KeyboardEventHandler<HTMLInputElement> = (e) => {
     switch (e.key) {
       case "Enter":
         add();
         break;
       case "Escape":
-        mainInput.current.blur();
+        mainInput.current?.blur();
         break;
     }
   };

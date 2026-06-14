@@ -1,23 +1,27 @@
 import { useState, useEffect, useRef } from "react";
-import { deleteTask, completedTask } from "./redux/slices/tasksSlice";
-import { useDispatch, useSelector } from "react-redux";
-import { patchTask } from "./redux/slices/tasksSlice";
-const Task = ({ task }) => {
-  const [isEdit, setIsEdit] = useState(false);
-  const focusInput = useRef(null);
+import { deleteTask, completedTask, patchTask } from "./api/tasks";
+import { useAppDispatch, useAppSelector } from "./hooks/hooks";
+import { TaskType } from "./redux/slices/tasksSlice";
+import { KeyboardEventHandler } from "react";
+export type PropTaskType = {
+  task: TaskType;
+};
+const Task: React.FC<PropTaskType> = ({ task }) => {
+  const [isEdit, setIsEdit] = useState<boolean>(false);
+  const focusInput = useRef<HTMLInputElement | null>(null);
 
-  const [editText, setEditText] = useState(task.title);
+  const [editText, setEditText] = useState<string>(task.title);
 
-  const dispatch = useDispatch();
-  const loadingCompleted = useSelector((state) => state.tasks.loadingCompleted);
-  const loadingDelete = useSelector((state) => state.tasks.loadingDelete);
-  const loadingPatch = useSelector((state) => state.tasks.loadingPatch);
+  const dispatch = useAppDispatch();
+  const loadingCompleted = useAppSelector(
+    (state) => state.tasks.loadingCompleted,
+  );
+
+  const loadingPatch = useAppSelector((state) => state.tasks.loadingPatch);
 
   const save = async () => {
     if (editText.length != 0) {
-      console.log(editText);
-
-      dispatch(patchTask({ data: editText, id: task.id }));
+      dispatch(patchTask({ text: editText, id: task.id }));
       //  await editTask(task.id, editText);
       setIsEdit(false);
     }
@@ -26,7 +30,7 @@ const Task = ({ task }) => {
     setEditText(task.title);
     setIsEdit(false);
   };
-  const handleKeyDown = (e) => {
+  const handleKeyDown: KeyboardEventHandler<HTMLInputElement> = (e) => {
     switch (e.key) {
       case "Enter":
         save();
@@ -45,8 +49,7 @@ const Task = ({ task }) => {
     <div className="task">
       <input
         type="checkbox"
-        checked={task.isCompleted}
-        value={task.isCompleted}
+        checked={task.completed}
         onChange={() => dispatch(completedTask(task.id))}
       />
       {isEdit ? (
@@ -60,7 +63,7 @@ const Task = ({ task }) => {
       ) : loadingPatch == task.id ? (
         <div className="spinner"></div>
       ) : (
-        <p style={task.isCompleted ? { textDecoration: "line-through" } : {}}>
+        <p style={task.completed ? { textDecoration: "line-through" } : {}}>
           {task.title}
         </p>
       )}
@@ -88,11 +91,9 @@ const Task = ({ task }) => {
         onClick={() => {
           dispatch(deleteTask(task.id));
         }}
-        disabled={loadingDelete == task.id}
       >
         X
       </button>
-      {loadingDelete == task.id && <div className="spinner"></div>}
     </div>
   );
 };

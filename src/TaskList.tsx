@@ -1,18 +1,24 @@
 import Task from "./Task";
-import { useSelector } from "react-redux";
-const TaskList = ({ filter }) => {
-  let tasks = useSelector((state) => state.tasks.tasks);
-  const loadingAdd = useSelector((state) => state.tasks.loadingAdd);
-  const newUp = useSelector((state) => state.tasks.newUp);
+import { useAppSelector } from "./hooks/hooks";
+import { TaskType } from "./redux/slices/tasksSlice";
+type TaskListProp = {
+  filter: string;
+};
+const TaskList: React.FC<TaskListProp> = ({ filter }) => {
+  let tasks = useAppSelector((state) => state.tasks.tasks);
+  const loadingAdd = useAppSelector((state) => state.tasks.loadingAdd);
+  const newUp = useAppSelector((state) => state.tasks.newUp);
+
   const temp = [...tasks].sort((a, b) => (newUp ? b.id - a.id : a.id - b.id));
+
   //улучшенный фильтр:
   tasks = temp;
   const filterMap = {
-    active: (task) => !task.isCompleted,
-    done: (task) => task.isCompleted,
+    active: (task: TaskType) => !task.completed,
+    done: (task: TaskType) => task.completed,
     all: () => true,
   };
-  const filterFn = filterMap[filter] || filterMap.all;
+  const filterFn = filterMap[filter as keyof typeof filterMap] || filterMap.all;
   const filteredTasks = tasks.filter(filterFn);
   //
   // let filteredTasks = [];

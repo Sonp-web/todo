@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    // Рекомендуемые современные настройки
+    "target": "ES2020", // Было: "ES5"
+    "module": "ESNext", // Используйте "ESNext" для современных сборщиков
+    "moduleResolution": "bundler", // Было: "node10" или "node"
+    "jsx": "react-jsx", // Для React 17+
+    "types": ["vite/client"],
+    // Остальные рекомендуемые настройки
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true
+  },
+  "include": ["src"]
+}

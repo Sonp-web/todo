@@ -1,22 +1,12 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { fetchLogin } from "../../api/login";
 
-export const fetchLogin = createAsyncThunk("/login", async (data) => {
-  const responce = await fetch(
-    "https://todo-redev.herokuapp.com/api/auth/login",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    },
-  );
-  const result = await responce.json();
-  localStorage.setItem("token", result.token);
-  return result;
-});
+export type LoginType = {
+  token: string;
+  loadingLogin: boolean;
+};
 
-const initialState = {
+const initialState: LoginType = {
   token: "",
   loadingLogin: false,
 };
@@ -24,7 +14,7 @@ const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
-    setTokenF(state, action) {
+    setTokenF(state, action: PayloadAction<string>) {
       state.token = action.payload;
     },
   },
@@ -39,5 +29,7 @@ const authSlice = createSlice({
       });
   },
 });
+export const selectToken = (state: { auth: typeof initialState }) =>
+  state.auth.token;
 export const { setTokenF } = authSlice.actions;
 export default authSlice.reducer;

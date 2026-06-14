@@ -1,12 +1,13 @@
-import { useSelector, useDispatch } from "react-redux";
-import { deleteTask, setNewUp } from "./redux/slices/tasksSlice";
-const InfoDo = () => {
-  const tasks = useSelector((state) => state.tasks.tasks);
-  const dispatch = useDispatch();
+import { useAppDispatch, useAppSelector } from "./hooks/hooks";
+import { deleteTask } from "./api/tasks";
+import { setNewUp } from "./redux/slices/tasksSlice";
+const InfoDo: React.FC = () => {
+  const tasks = useAppSelector((state) => state.tasks.tasks);
+  const dispatch = useAppDispatch();
 
   const clearDone = () => {
     tasks.filter((item) => {
-      if (item.isCompleted) {
+      if (item.completed) {
         dispatch(deleteTask(item.id));
         return true;
       }
@@ -15,7 +16,7 @@ const InfoDo = () => {
 
   return (
     <div className="notDone">
-      <p>Осталось дел {tasks.filter((item) => !item.isCompleted).length}</p>
+      <p>Осталось дел {tasks.filter((item) => !item.completed).length}</p>
       <button onClick={() => clearDone()}>Очистить выполненные</button>
       <button
         onClick={() => {

@@ -1,17 +1,16 @@
-import { useForm } from "react-hook-form";
-import { fetchRegister } from "./redux/slices/registrationSlice";
-import { useDispatch, useSelector } from "react-redux";
-const Registration = ({ success }) => {
+import { SubmitHandler, useForm } from "react-hook-form";
+import { fetchRegister, RegisterType } from "./api/register";
+import { useAppDispatch, useAppSelector } from "./hooks/hooks";
+const Registration: React.FC = () => {
   const {
     register,
-    setError,
     handleSubmit,
     formState: { errors },
     reset,
-  } = useForm();
-  const dispatch = useDispatch();
-  const loadingRegister = useSelector((state) => state.reg.loadingRegister);
-  const handleOnSubmit = (data) => {
+  } = useForm<RegisterType>();
+  const dispatch = useAppDispatch();
+  const loadingRegister = useAppSelector((state) => state.reg.loadingRegister);
+  const handleOnSubmit: SubmitHandler<RegisterType> = (data) => {
     dispatch(fetchRegister(data));
     reset();
     //onSubmitRegistration(data, setError, reset);
@@ -26,16 +25,6 @@ const Registration = ({ success }) => {
       )}
       <h2>Регистрация</h2>
       <form onSubmit={handleSubmit(handleOnSubmit)}>
-        <div>
-          <label htmlFor="username">name</label>
-          <input
-            id="username"
-            {...register("username", {
-              required: "Обязательное поле для ввода",
-            })}
-          />
-          {errors.username && <p>{errors.username.message}</p>}
-        </div>
         <div>
           <label htmlFor="email">email</label>
           <input
@@ -69,31 +58,20 @@ const Registration = ({ success }) => {
           {errors.password && <p>{errors.password.message}</p>}
         </div>
         <div>
-          <label htmlFor="gender">gender</label>
+          <label htmlFor="name">name</label>
           <input
-            id="gender"
-            {...register("gender", {
+            id="name"
+            {...register("name", {
               required: "Обязательное поле для ввода",
             })}
           />
-          {errors.gender && <p>{errors.gender.message}</p>}
-        </div>
-        <div>
-          <label htmlFor="age">age</label>
-          <input
-            id="age"
-            {...register("age", {
-              required: "Обязательное поле для ввода",
-            })}
-          />
-          {errors.username && <p>{errors.age.message}</p>}
+          {errors.name && <p>{errors.name.message}</p>}
         </div>
         <button type="submit" disabled={loadingRegister}>
           Зарегистрироваться
         </button>
         {loadingRegister && <div className="spinner"></div>}
       </form>
-      {success && <div>{success}</div>}
     </>
   );
 };
